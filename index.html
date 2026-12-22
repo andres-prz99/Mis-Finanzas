@@ -205,10 +205,10 @@ h2{font-size:20px;line-height:1.2;margin:28px 0 12px}
       <div class="fld"><label for="ajFNom">Nombre</label><input id="ajFNom" type="text"></div>
       <div class="fld"><label for="ajFIni">Dinero ya metido el día de inicio (€)</label><input id="ajFIni" type="text" inputmode="decimal"></div>
       <b>Aportación automática</b>
-      <p class="mut" style="font-size:14px;margin:-8px 0 0">Si un mes cambias la cantidad, no borres la que había: toca "Cambiar la cantidad" y se añade otra fila. Así los meses anteriores siguen con lo que pagaste.</p>
+      <p class="mut" style="font-size:14px;margin:-8px 0 0">Deja «Hasta» vacío mientras siga. Si un mes cambias la cantidad, no borres la que había: toca «Cambiar la cantidad» y se añade otra fila. Así los meses anteriores siguen con lo que pagaste.</p>
       <div id="autoRows" style="display:grid;gap:12px"></div>
-      <div><button class="pill lt" type="button" id="addAuto">+ Cambiar la cantidad a partir de un mes</button></div>
-      <div class="btns" style="margin-top:0"><button class="pill" type="button" id="btnGuardarF" style="background:var(--mor);color:#fff">Guardar datos de los fondos</button></div>
+      <button class="addrow" type="button" id="addAuto">+ Cambiar la cantidad desde un mes</button>
+      <div class="btns c" style="margin-top:4px"><button class="pill" type="button" id="btnGuardarF" style="background:var(--mor);color:#fff">Guardar datos de los fondos</button></div>
     </div>
   </div>
   </div>
@@ -234,6 +234,10 @@ h2{font-size:20px;line-height:1.2;margin:28px 0 12px}
 .form{display:grid;gap:14px;margin-top:16px}
 .fld label,.fld>span{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
 .fld input,.fld select{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;background:var(--bg)}
+input[type=date],input[type=month]{-webkit-appearance:none;appearance:none;display:block;min-width:0;max-width:100%;text-align:left;line-height:44px}
+input[type=date]::-webkit-date-and-time-value,input[type=month]::-webkit-date-and-time-value{text-align:left}
+.btns.c{justify-content:center}
+.addrow{width:100%;min-height:50px;border:2px dashed color-mix(in srgb,var(--mor) 45%,transparent);border-radius:14px;background:transparent;color:var(--mor);font-weight:700;font-size:15px;padding:8px 14px;line-height:1.3}
 .row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .sec{background:var(--card);border-radius:16px;padding:16px;margin-top:16px}
 .sec h3{margin:0 0 4px;font-size:18px}
@@ -261,12 +265,12 @@ h2{font-size:20px;line-height:1.2;margin:28px 0 12px}
     <div class="catlist" id="catI"></div>
     <div class="addcat"><input id="newI" placeholder="Nueva categoría de ingreso" aria-label="Nueva categoría de ingreso"><button class="pill" type="button" id="addI">Añadir</button></div>
   </div>
-  <div class="btns"><button class="pill" type="button" id="btnGuardarAj" style="background:var(--nar);color:#fff">Guardar ajustes</button></div>
+  <div class="btns c"><button class="pill" type="button" id="btnGuardarAj" style="background:var(--nar);color:#fff">Guardar ajustes</button></div>
   <div class="sec" style="background:var(--ver-l)">
     <h3 style="color:var(--ver)">Tu Excel, con todos tus datos</h3>
     <p class="mut" style="font-size:14px;margin:0">Descarga el Excel de siempre, con el mismo formato, pestañas, fórmulas y gráficos, ya relleno con todo lo que has apuntado hasta hoy: cuentas, movimientos, intereses, fondos, aportaciones y letras.</p>
-    <div class="btns"><button class="pill" type="button" id="dlXlsx" style="background:var(--ver);color:#fff">Descargar mi Excel</button></div>
-    <p class="mut" id="xlMsg" style="font-size:14px;min-height:22px;margin:8px 0 0"></p>
+    <div class="btns c"><button class="pill" type="button" id="dlXlsx" style="background:var(--ver);color:#fff">Descargar mi Excel</button></div>
+    <p class="mut" id="xlMsg" style="font-size:14px;min-height:22px;margin:8px 0 0;text-align:center"></p>
   </div>
   <div class="sec" style="background:var(--nar-l)">
     <h3 style="color:light-dark(#9a4d0b,#f0a35e)">Copia de seguridad</h3>
@@ -18201,7 +18205,7 @@ function letraForm(d){
     <div class="fld"><label for="lNot">Notas</label><input id="lNot" type="text" value="${esc(d.notas||'')}"></div>
     <div class="calc" id="lCalc"></div>
     <p class="err" id="lErr"></p>
-    <div class="btns"><button type="button" class="pill" id="lSave" style="background:var(--mor);color:#fff">Guardar</button>${d.id?'<button type="button" class="pill del" id="lDel">Eliminar</button>':''}<button type="button" class="pill lt" id="lCancel">Cancelar</button></div>
+    <div class="btns c"><button type="button" class="pill" id="lSave" style="background:var(--mor);color:#fff">Guardar</button>${d.id?'<button type="button" class="pill del" id="lDel">Eliminar</button>':''}<button type="button" class="pill lt" id="lCancel">Cancelar</button></div>
   </div>`);letraCalc();
 }
 function valForm(d){
@@ -18212,7 +18216,7 @@ function valForm(d){
     <div class="fld"><label for="vFecha">Día en que lo miraste</label><input id="vFecha" type="date" value="${esc(d.fecha||'')}"></div>
     <div class="calc" id="vCalc"></div>
     <p class="err" id="vErr"></p>
-    <div class="btns"><button type="button" class="pill" id="vSave" style="background:var(--mor);color:#fff">Guardar</button>${d.id?'<button type="button" class="pill del" id="vDel">Eliminar</button>':''}<button type="button" class="pill lt" id="vCancel">Cancelar</button></div>
+    <div class="btns c"><button type="button" class="pill" id="vSave" style="background:var(--mor);color:#fff">Guardar</button>${d.id?'<button type="button" class="pill del" id="vDel">Eliminar</button>':''}<button type="button" class="pill lt" id="vCancel">Cancelar</button></div>
   </div>`);valCalc();
 }
 function readValForm(){if(!draft)return;draft.valor=$('vValor')?.value??'';draft.fecha=$('vFecha')?.value||''}
@@ -18261,7 +18265,7 @@ function drawAutos(){$('autoRows').innerHTML=autoEd.map((a,i)=>`<div class="sec"
   <div class="row2"><div class="fld"><label for="ai-imp-${i}">Importe (€)</label><input id="ai-imp-${i}" data-ai="${i}" data-f="imp" inputmode="decimal" value="${esc(String(a.imp??'').replace('.',','))}"></div>
   <div class="fld"><label for="ai-dia-${i}">Día del mes</label><input id="ai-dia-${i}" data-ai="${i}" data-f="dia" type="number" min="1" max="28" inputmode="numeric" value="${esc(a.dia??'')}"></div></div>
   <div class="row2" style="margin-top:10px"><div class="fld"><label for="ai-desde-${i}">Desde (mes)</label><input id="ai-desde-${i}" data-ai="${i}" data-f="desde" type="month" value="${esc(a.desde||'')}"></div>
-  <div class="fld"><label for="ai-hasta-${i}">Hasta (vacío = sigue)</label><input id="ai-hasta-${i}" data-ai="${i}" data-f="hasta" type="month" value="${esc(a.hasta||'')}"></div></div>
+  <div class="fld"><label for="ai-hasta-${i}">Hasta</label><input id="ai-hasta-${i}" data-ai="${i}" data-f="hasta" type="month" value="${esc(a.hasta||'')}"></div></div>
   <div class="fld" style="margin-top:10px"><label for="ai-cta-${i}">Desde la cuenta</label><select id="ai-cta-${i}" data-ai="${i}" data-f="cuenta">${ACC.map(k=>`<option value="${k}" ${a.cuenta===k?'selected':''}>${esc(nameOf(k))}</option>`).join('')}</select></div></div>`).join('')}
 function fillFondosCfg(){if($('s-fondos').contains(document.activeElement))return;
   $('ajFNom').value=cfg.fondos.nombre;$('ajFIni').value=String(cfg.fondos.ini).replace('.',',');
